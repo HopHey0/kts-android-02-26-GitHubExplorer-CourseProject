@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import githubexplorer.composeapp.generated.resources.Res
 import githubexplorer.composeapp.generated.resources.emailInputHint
+import githubexplorer.composeapp.generated.resources.emailInvalidFormHint
 import githubexplorer.composeapp.generated.resources.loginButtonString
 import githubexplorer.composeapp.generated.resources.loginWelcomeMsg1
 import githubexplorer.composeapp.generated.resources.loginWelcomeMsg2
@@ -90,12 +91,20 @@ fun LoginScreen(
                             fontSize = 14.sp
                         )
                     },
-                    isError = loginUiState.value.isEmailValid,
+                    isError = (loginUiState.value.error == "Email is invalid"),
                     colors = OutlinedTextFieldDefaults.colors(
                         errorContainerColor = MaterialTheme.colorScheme.errorContainer,
                         errorBorderColor = MaterialTheme.colorScheme.error,
                         errorLabelColor = MaterialTheme.colorScheme.error
-                    )
+                    ),
+                    supportingText = {
+                        if (loginUiState.value.error == "Email is invalid") {
+                            Text(
+                                text = stringResource(Res.string.emailInvalidFormHint),
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
                 )
                 Spacer(modifier = Modifier.height(20.dp))
                 TextField(
@@ -141,7 +150,7 @@ fun LoginScreen(
                     }
                 }
                 Button(
-                    onClick = { loginViewModel.checkIfEmailIsValid() },
+                    onClick = {  },
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = 15.dp)
                         .height(50.dp),

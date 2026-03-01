@@ -8,6 +8,7 @@
     <string name="loginWelcomeMsg1">Greetings!</string>
     <string name="loginWelcomeMsg2">Log in to continue</string>
     <string name="emailInputHint">Enter Email</string>
+    <string name="emailInvalidFormHint">Invalid email form</string>
     <string name="passwordInputHint">Enter Password</string>
     <string name="passwordRecoveryString">Forgot Password?</string>
     <string name="loginButtonString">Log in</string>

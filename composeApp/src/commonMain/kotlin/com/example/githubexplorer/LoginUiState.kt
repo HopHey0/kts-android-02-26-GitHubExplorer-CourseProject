@@ -5,6 +5,5 @@ data class LoginUiState(
     val password: String = "",
     val isLoginButtonActive: Boolean = false,
     val isPasswordVisible: Boolean = false,
-    val isEmailValid: Boolean = false,
     val error: String = ""
 )

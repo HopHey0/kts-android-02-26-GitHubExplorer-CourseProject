@@ -20,12 +20,15 @@ import org.jetbrains.compose.resources.painterResource
 
 import githubexplorer.composeapp.generated.resources.Res
 import githubexplorer.composeapp.generated.resources.compose_multiplatform
+import io.github.aakira.napier.DebugAntilog
+import io.github.aakira.napier.Napier
 
 @Composable
 @Preview
 fun App() {
     val loginViewModel: LoginViewModel = viewModel()
     MaterialTheme {
+        Napier.base(DebugAntilog())
         LoginScreen(loginViewModel)
     }
 }

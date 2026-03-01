@@ -12,38 +12,37 @@ class LoginViewModel: ViewModel() {
     private val _loginUiState = MutableStateFlow<LoginUiState>(LoginUiState())
     val loginUiState = _loginUiState.asStateFlow()
 
+    private val regexStr = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+\$"
+
     fun onUsernameChanged(input: String){
-        _loginUiState.update { it.copy(username = input) }
-        onLoginButtonVisibilityChanged()
+        _loginUiState.update {
+            val emailValidation = checkIfEmailIsInvalid(input)
+            it.copy(
+                username = input,
+                error = emailValidation,
+                isLoginButtonActive = input.isNotBlank() && it.password.isNotBlank() && (emailValidation != "Email is invalid")
+                )
+        }
     }
 
     fun onPasswordChanged(input: String){
-        _loginUiState.update { it.copy(password = input) }
-        onLoginButtonVisibilityChanged()
+        _loginUiState.update {
+            it.copy(
+                password = input,
+                isLoginButtonActive = input.isNotBlank() && it.username.isNotBlank() && (it.error != "Email is invalid")
+                )
+        }
     }
 
     fun onPasswordVisibilityChanged(){
         _loginUiState.update { it.copy(isPasswordVisible = !it.isPasswordVisible) }
     }
 
-    fun onLoginButtonVisibilityChanged(){
-        if (_loginUiState.value.username.isNotBlank() && _loginUiState.value.password.isNotBlank()) {
-            _loginUiState.update {
-                it.copy(isLoginButtonActive = true)
-            }
+    fun checkIfEmailIsInvalid(input: String): String{
+        return if (input.isNotBlank() && !input.matches(regexStr.toRegex())){
+            "Email is invalid"
         } else {
-            _loginUiState.update {
-                it.copy(isLoginButtonActive = false)
-            }
+            ""
         }
-    }
-
-    fun checkIfEmailIsValid(){
-        Napier.base(DebugAntilog())
-        val regex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}\$\n"
-        _loginUiState.update {
-            it.copy(isEmailValid = it.username.matches(regex.toRegex()))
-        }
-        Napier.e(message = "${_loginUiState.value.isEmailValid}", tag = "HERE!!!")
     }
 }
