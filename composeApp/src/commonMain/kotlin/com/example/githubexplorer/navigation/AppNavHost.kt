@@ -11,13 +11,11 @@ import com.example.githubexplorer.feature.repoList.presentation.ReposScreen
 
 @Composable
 fun AppNavHost(
-    navController: NavHostController = rememberNavController(),
-    viewModel: LoginViewModel
+    navController: NavHostController = rememberNavController()
 ) {
     NavHost(navController = navController, startDestination = Routes.LoginScreen.route) {
         composable(Routes.LoginScreen.route) {
             LoginScreen(
-                loginViewModel = viewModel,
                 onNavigateToReposScreen = {
                     navController.navigate(Routes.RepoScreen.route) {
                         popUpTo(Routes.LoginScreen.route) {

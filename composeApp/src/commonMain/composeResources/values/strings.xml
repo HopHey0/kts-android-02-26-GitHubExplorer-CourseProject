@@ -14,5 +14,7 @@
     <string name="loginButtonString">Log in</string>
     <string name="signUpOffer1">Don't have an account? </string>
     <string name="signUpOffer2">Sign Up!</string>
+    <!-- Strings for RepoScreen composable func -->
+    <string name="topAppBarStr">Repositories list</string>
 </resources>
 

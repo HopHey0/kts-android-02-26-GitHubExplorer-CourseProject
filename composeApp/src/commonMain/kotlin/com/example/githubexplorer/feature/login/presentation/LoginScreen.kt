@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.githubexplorer.feature.login.presentation.model.LoginUiEvent
 import com.example.githubexplorer.feature.login.presentation.LoginViewModel
 import githubexplorer.composeapp.generated.resources.Res
@@ -53,7 +54,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 //@Preview(showSystemUi = true)
 fun LoginScreen(
-    loginViewModel: LoginViewModel,
+    loginViewModel: LoginViewModel = viewModel { LoginViewModel() },
     onNavigateToReposScreen: () -> Unit
 ){
     val loginUiState = loginViewModel.loginUiState.collectAsStateWithLifecycle()

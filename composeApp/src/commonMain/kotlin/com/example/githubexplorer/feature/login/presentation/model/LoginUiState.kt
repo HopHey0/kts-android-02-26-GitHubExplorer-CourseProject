@@ -1,9 +1,9 @@
 package com.example.githubexplorer.feature.login.presentation.model
 
 data class LoginUiState(
-    val username: String = "",
-    val password: String = "",
-    val isLoginButtonActive: Boolean = false,
-    val isPasswordVisible: Boolean = false,
-    val error: Boolean = false
+    var username: String = "",
+    var password: String = "",
+    var isLoginButtonActive: Boolean = false,
+    var isPasswordVisible: Boolean = false,
+    var error: Boolean = false
 )

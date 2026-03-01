@@ -28,9 +28,8 @@ import io.github.aakira.napier.Napier
 @Composable
 @Preview
 fun App() {
-    val loginViewModel: LoginViewModel = viewModel()
     MaterialTheme {
         Napier.base(DebugAntilog())
-        AppNavHost(viewModel = loginViewModel)
+        AppNavHost()
     }
 }
