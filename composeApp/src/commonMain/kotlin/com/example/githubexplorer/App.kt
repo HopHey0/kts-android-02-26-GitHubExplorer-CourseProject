@@ -16,6 +16,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.githubexplorer.feature.login.presentation.LoginViewModel
+import com.example.githubexplorer.navigation.AppNavHost
 import org.jetbrains.compose.resources.painterResource
 
 import githubexplorer.composeapp.generated.resources.Res
@@ -29,6 +31,6 @@ fun App() {
     val loginViewModel: LoginViewModel = viewModel()
     MaterialTheme {
         Napier.base(DebugAntilog())
-        LoginScreen(loginViewModel)
+        AppNavHost(viewModel = loginViewModel)
     }
 }

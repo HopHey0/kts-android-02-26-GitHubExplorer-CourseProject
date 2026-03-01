@@ -1,4 +1,4 @@
-package com.example.githubexplorer
+package com.example.githubexplorer.feature.login.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,6 +33,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.githubexplorer.feature.login.presentation.model.LoginUiEvent
+import com.example.githubexplorer.feature.login.presentation.LoginViewModel
 import githubexplorer.composeapp.generated.resources.Res
 import githubexplorer.composeapp.generated.resources.emailInputHint
 import githubexplorer.composeapp.generated.resources.emailInvalidFormHint
@@ -50,9 +53,17 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 //@Preview(showSystemUi = true)
 fun LoginScreen(
-    loginViewModel: LoginViewModel
+    loginViewModel: LoginViewModel,
+    onNavigateToReposScreen: () -> Unit
 ){
     val loginUiState = loginViewModel.loginUiState.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        loginViewModel.events.collect { event ->
+            when (event) {
+                is LoginUiEvent.LoginSuccessEvent -> onNavigateToReposScreen()
+            }
+        }
+    }
     BoxWithConstraints {
         val isLandscape = maxWidth > maxHeight
         Column(
@@ -91,14 +102,14 @@ fun LoginScreen(
                             fontSize = 14.sp
                         )
                     },
-                    isError = (loginUiState.value.error == "Email is invalid"),
+                    isError = (loginUiState.value.error),
                     colors = OutlinedTextFieldDefaults.colors(
                         errorContainerColor = MaterialTheme.colorScheme.errorContainer,
                         errorBorderColor = MaterialTheme.colorScheme.error,
                         errorLabelColor = MaterialTheme.colorScheme.error
                     ),
                     supportingText = {
-                        if (loginUiState.value.error == "Email is invalid") {
+                        if (loginUiState.value.error) {
                             Text(
                                 text = stringResource(Res.string.emailInvalidFormHint),
                                 color = MaterialTheme.colorScheme.error
@@ -150,7 +161,7 @@ fun LoginScreen(
                     }
                 }
                 Button(
-                    onClick = {  },
+                    onClick = { loginViewModel.onLoginButtonClick() },
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = 15.dp)
                         .height(50.dp),
@@ -175,7 +186,7 @@ fun LoginScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(
-                        onClick = { },
+                        onClick = {  },
                     ) {
                         Text(text = stringResource(Res.string.signUpOffer1), color = Color.Black)
                         Text(
