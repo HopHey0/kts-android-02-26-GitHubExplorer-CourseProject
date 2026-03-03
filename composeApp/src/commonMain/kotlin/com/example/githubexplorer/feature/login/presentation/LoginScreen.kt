@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,12 +54,13 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-//@Preview(showSystemUi = true)
 fun LoginScreen(
+    modifier: Modifier = Modifier,
     loginViewModel: LoginViewModel = viewModel { LoginViewModel() },
     onNavigateToReposScreen: () -> Unit
 ){
     val loginUiState = loginViewModel.loginUiState.collectAsStateWithLifecycle()
+
     LaunchedEffect(Unit) {
         loginViewModel.events.collect { event ->
             when (event) {
@@ -65,13 +68,18 @@ fun LoginScreen(
             }
         }
     }
-    BoxWithConstraints {
+
+    BoxWithConstraints(
+        modifier = modifier
+    ) {
         val isLandscape = maxWidth > maxHeight
+
         Column(
             modifier = Modifier.fillMaxSize()
                 .padding(vertical = if (isLandscape) 0.dp else 15.dp, horizontal = if (isLandscape) 50.dp else 15.dp)
         ) {
             Spacer(modifier = Modifier.weight(1f))
+
             Column(
                 modifier = Modifier.weight(3f)
                     .verticalScroll(rememberScrollState()),
@@ -82,17 +90,23 @@ fun LoginScreen(
                 Text(
                     text = stringResource(Res.string.loginWelcomeMsg1),
                     fontWeight = FontWeight.Bold,
-                    fontSize = 25.sp
+                    fontSize = 25.sp,
+                    textAlign = TextAlign.Center
                 )
+
                 Text(
                     text = stringResource(Res.string.loginWelcomeMsg2),
                     fontWeight = FontWeight.Light,
-                    fontSize = 20.sp
+                    fontSize = 20.sp,
+                    textAlign = TextAlign.Center
                 )
+
                 Spacer(modifier = Modifier.height(20.dp))
+
                 OutlinedTextField(
                     modifier = Modifier.fillMaxWidth()
-                        .padding(horizontal = 15.dp),
+                        .padding(horizontal = 15.dp)
+                        .height(75.dp),
                     value = loginUiState.value.username,
                     onValueChange = { loginViewModel.onUsernameChanged(it) },
                     singleLine = true,
@@ -105,6 +119,10 @@ fun LoginScreen(
                     },
                     isError = (loginUiState.value.error),
                     colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = Color.Gray,
+                        unfocusedContainerColor = Color.Transparent,
+                        focusedContainerColor = Color.Transparent,
                         errorContainerColor = MaterialTheme.colorScheme.errorContainer,
                         errorBorderColor = MaterialTheme.colorScheme.error,
                         errorLabelColor = MaterialTheme.colorScheme.error
@@ -118,7 +136,9 @@ fun LoginScreen(
                         }
                     }
                 )
+
                 Spacer(modifier = Modifier.height(20.dp))
+
                 TextField(
                     value = loginUiState.value.password,
                     onValueChange = { loginViewModel.onPasswordChanged(it) },
@@ -146,7 +166,9 @@ fun LoginScreen(
                         }
                     }
                 )
+
                 Spacer(modifier = Modifier.height(20.dp))
+
                 Row(
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = 10.dp),
@@ -161,6 +183,7 @@ fun LoginScreen(
                         )
                     }
                 }
+
                 Button(
                     onClick = { loginViewModel.onLoginButtonClick() },
                     modifier = Modifier.fillMaxWidth()
@@ -180,6 +203,7 @@ fun LoginScreen(
                         fontSize = 18.sp
                     )
                 }
+
                 Row(
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = 10.dp),
@@ -199,5 +223,13 @@ fun LoginScreen(
             }
             Spacer(modifier = Modifier.weight(1f))
         }
+    }
+}
+
+@Composable
+@Preview(showSystemUi = true)
+fun LoginScreenPreview(){
+    MaterialTheme{
+        LoginScreen(onNavigateToReposScreen = { })
     }
 }

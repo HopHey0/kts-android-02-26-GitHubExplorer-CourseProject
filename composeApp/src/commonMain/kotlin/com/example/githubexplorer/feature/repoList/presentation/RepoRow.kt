@@ -35,10 +35,11 @@ import com.example.githubexplorer.feature.repoList.presentation.model.RepoItem
 
 @Composable
 fun RepoRow(
+    modifier: Modifier = Modifier,
     item: RepoItem
 ){
     Card (
-        modifier = Modifier.clip(shape = RoundedCornerShape(15.dp))
+        modifier = modifier.clip(shape = RoundedCornerShape(15.dp))
             .clickable(onClick = { })
     ) {
         Row (
@@ -59,6 +60,7 @@ fun RepoRow(
                 fontSize = 28.sp
             )
         }
+
         Row(
             modifier = Modifier.fillMaxWidth()
                 .padding(horizontal = 5.dp, vertical = 5.dp),
@@ -82,6 +84,7 @@ fun RepoRow(
                     maxLines = 1
                 )
             }
+
             Column(
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.End
@@ -105,7 +108,7 @@ fun RepoRow(
 @Preview(showBackground = true)
 fun RepoRowPreview(){
     MaterialTheme {
-        RepoRow(RepoItem(
+        RepoRow(item = RepoItem(
             id = 1,
             fullName = "kts-android-02-26-GitHubExplorer-CourseProject",
             description = "KMP Course Project for KTS Metaclass",
