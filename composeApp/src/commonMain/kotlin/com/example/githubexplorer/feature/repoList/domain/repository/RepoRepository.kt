@@ -1,7 +1,8 @@
 package com.example.githubexplorer.feature.repoList.domain.repository
 
-import com.example.githubexplorer.feature.repoList.presentation.model.RepoItem
+import com.example.githubexplorer.feature.repoList.data.model.RemoteRepo
+import com.example.githubexplorer.feature.repoList.domain.model.RepoItem
 
 interface RepoRepository {
-    fun getRepoList(): List<RepoItem>
+    suspend fun getRepoList(query: String): Result<List<RepoItem>>
 }

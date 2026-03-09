@@ -14,5 +14,5 @@
     <string name="signUpOffer1">Нет аккаунта? </string>
     <string name="signUpOffer2">Зарегистрироваться</string>
     <!-- Strings for RepoScreen composable func -->
-    <string name="topAppBarStr">Список репозиториев</string>
+    <string name="topAppBarStr">Поиск репозитория...</string>
 </resources>
