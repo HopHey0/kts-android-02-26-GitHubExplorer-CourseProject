@@ -64,10 +64,48 @@ class ReposListViewModel(
         }
     }
 
-    private suspend fun search(query: String) {
-        _repoListUiState.update { it.copy(isLoading = true, error = null, repoList = emptyList()) }
+    fun loadNextPage() {
+        if (_repoListUiState.value.isLoadingMore || !_repoListUiState.value.hasMore) return
 
-        getRepoListUseCase.invoke(query = query)
+        viewModelScope.launch {
+            val currentState = _repoListUiState.value
+            _repoListUiState.update { it.copy(isLoadingMore = true) }
+
+            getRepoListUseCase.invoke(
+                query = currentState.searchQuery,
+                page = currentState.currentPage + 1
+            ).onSuccess { newRepos ->
+                _repoListUiState.update {
+                    val combined = (it.repoList + newRepos).distinctBy { repo -> repo.id }
+                    it.copy(
+                        isLoadingMore = false,
+                        repoList = combined,
+                        currentPage = it.currentPage + 1,
+                        hasMore = newRepos.size == 30
+                    )
+                }
+            }.onFailure { e ->
+                if (e is CancellationException) throw e
+                Napier.e("Search error", e, tag = "Network")
+                val errorMsg = if (e is IOException) "Troubles with connection" else e.message
+                _repoListUiState.update {
+                    it.copy(
+                        isLoadingMore = false,
+                        error = errorMsg ?: "Unknown error"
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun search(query: String) {
+        _repoListUiState.update {
+            it.copy(isLoading = true, error = null, repoList = emptyList(), currentPage = 1, hasMore = true)
+        }
+        getRepoListUseCase.invoke(
+            query = query,
+            _repoListUiState.value.currentPage
+            )
         .onSuccess { repos ->
             _repoListUiState.update { it.copy(isLoading = false, repoList = repos) }
         }

@@ -8,9 +8,9 @@ class RepoRepositoryImpl: RepoRepository {
 
     private val githubApi = GithubApi(Networking.httpClient)
 
-    override suspend fun getRepoList(query: String): Result<List<RepoItem>> {
+    override suspend fun getRepoList(query: String, page: Int): Result<List<RepoItem>> {
         return runCatching {
-            val remoteRepoList = githubApi.searchRepos(query = query).items
+            val remoteRepoList = githubApi.searchRepos(query = query, page = page).items
 
             if (remoteRepoList.isEmpty()) throw IllegalStateException("No repo with such name was found")
 

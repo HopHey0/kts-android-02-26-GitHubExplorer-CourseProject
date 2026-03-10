@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
@@ -29,7 +30,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.VerticalAlignmentLine
@@ -48,6 +51,8 @@ import githubexplorer.composeapp.generated.resources.close_icon
 import githubexplorer.composeapp.generated.resources.dissatisfied_face
 import githubexplorer.composeapp.generated.resources.search_icon
 import githubexplorer.composeapp.generated.resources.topAppBarStr
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import org.jetbrains.compose.resources.imageResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -60,6 +65,21 @@ fun ReposScreen(
     reposListViewModel: ReposListViewModel
 ){
     val repoListState = reposListViewModel.repoListUiState.collectAsStateWithLifecycle()
+
+    val listState = rememberLazyListState()
+
+    LaunchedEffect(listState) {
+        snapshotFlow {
+            val lastVisible = listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+            val total = listState.layoutInfo.totalItemsCount
+            total > 0 && lastVisible >= total - 5
+        }
+            .distinctUntilChanged()
+            .filter { it }
+            .collect {
+                reposListViewModel.loadNextPage()
+            }
+    }
 
     Scaffold (
         modifier = modifier.fillMaxSize(),
@@ -105,10 +125,19 @@ fun ReposScreen(
                     bottom = WindowInsets.navigationBars.asPaddingValues()
                         .calculateBottomPadding()
                 ),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                state = listState
             ) {
                 items(items = repoListState.value.repoList, key = { it.id }) { item ->
                     RepoRow(modifier = modifier, item = item)
+                }
+
+                if (repoListState.value.isLoadingMore) {
+                    item {
+                        Box(modifier = Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator()
+                        }
+                    }
                 }
             }
         }

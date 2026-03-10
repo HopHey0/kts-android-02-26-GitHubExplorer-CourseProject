@@ -4,7 +4,7 @@ import com.example.githubexplorer.feature.repoList.domain.repository.RepoReposit
 import com.example.githubexplorer.feature.repoList.domain.model.RepoItem
 
 class GetRepoListUseCase(private val repoRepository: RepoRepository) {
-    suspend fun invoke(query: String): Result<List<RepoItem>>{
-        return repoRepository.getRepoList(query)
+    suspend fun invoke(query: String, page: Int): Result<List<RepoItem>>{
+        return repoRepository.getRepoList(query, page)
     }
 }

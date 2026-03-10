@@ -95,7 +95,9 @@ fun RepoRow(
                     //modifier = Modifier.fillMaxWidth(),
                     text = "Stars: " + item.starGazers.toString(),
                     fontSize = 14.sp,
-                    color = Color.Black
+                    color = Color.Black,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     //modifier = Modifier.fillMaxWidth(),
