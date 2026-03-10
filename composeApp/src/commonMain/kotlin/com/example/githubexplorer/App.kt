@@ -17,6 +17,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.githubexplorer.feature.login.presentation.LoginViewModel
+import com.example.githubexplorer.feature.repoList.data.RepoRepositoryImpl
+import com.example.githubexplorer.feature.repoList.domain.usecase.GetRepoListUseCase
+import com.example.githubexplorer.feature.repoList.presentation.ReposListViewModel
 import com.example.githubexplorer.navigation.AppNavHost
 import org.jetbrains.compose.resources.painterResource
 
@@ -30,6 +33,7 @@ import io.github.aakira.napier.Napier
 fun App() {
     MaterialTheme {
         Napier.base(DebugAntilog())
-        AppNavHost()
+        val reposListViewModel = viewModel { ReposListViewModel(GetRepoListUseCase(RepoRepositoryImpl())) }
+        AppNavHost(reposListViewModel = reposListViewModel)
     }
 }
